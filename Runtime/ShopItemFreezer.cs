@@ -32,6 +32,9 @@ namespace PerformanceTweaks.Runtime
         private static readonly AccessTools.FieldRef<ShipItemLight, bool> IsLightOn =
             AccessTools.FieldRefAccess<ShipItemLight, bool>("on");
 
+        private static readonly AccessTools.FieldRef<ItemRigidbody, float> DistanceCheckTimer =
+            AccessTools.FieldRefAccess<ItemRigidbody, float>("distanceCheckTimer");
+
         private static readonly List<FreezableItem> items = new List<FreezableItem>();
         private static readonly Dictionary<ShipItem, FreezableItem> itemsByShipItem = new Dictionary<ShipItem, FreezableItem>();
         private static bool hasFrozenItems;
@@ -205,7 +208,8 @@ namespace PerformanceTweaks.Runtime
             }
 
             /// <summary>
-            /// Switches back on every component <see cref="Freeze"/> switched off.
+            /// Switches back on every component <see cref="Freeze"/> switched off and makes the item's next physics
+            /// step measure its distance to the camera again.
             /// </summary>
             public void Thaw()
             {
@@ -216,6 +220,7 @@ namespace PerformanceTweaks.Runtime
                 }
 
                 switchedOff.Clear();
+                RemeasureRange();
                 MarkBusy();
                 IsFrozen = false;
             }
@@ -244,6 +249,13 @@ namespace PerformanceTweaks.Runtime
 
                 return Time.frameCount - idleSinceFrame > IdleFramesBeforeFreezing
                     && Time.fixedTime > idleSinceFixedTime;
+            }
+
+            private void RemeasureRange()
+            {
+                ItemRigidbody body = Item.itemRigidbodyC;
+                if (body != null)
+                    DistanceCheckTimer(body) = 0f;
             }
 
             private void SwitchOff(Behaviour behaviour)

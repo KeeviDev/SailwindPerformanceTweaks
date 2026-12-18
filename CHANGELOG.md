@@ -1,5 +1,9 @@
 # Changelog
 
+### Fixed
+
+- "Freeze idle shop items" no longer makes shop goods vanish right after you buy them in some cases
+
 ## [1.1.0] - 2026-11-03
 
 ### Added
