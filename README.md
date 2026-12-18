@@ -55,7 +55,7 @@ Every tweak is on by default and can be switched off on its own. Change them in 
 | Rendering | Dirt camera on demand | On | Turns the hidden dirt camera on only when it is really needed. |
 | Rendering | Outline cameras on demand | On | Renders the highlight outline cameras only while something is highlighted. |
 
-## For mod makers
+## For mod authors
 
 **Freeze idle shop items** switches off the game's own components of a shop item (`ShipItem`, `ItemRigidbody`, its collision checker and food components) while it sits on a stall, so anything those run every frame — including your Harmony patches on them — pauses until the item is looked at, picked up or sold. Your own components on the item keep running.
 
