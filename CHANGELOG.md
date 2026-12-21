@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.1.1] - 2026-12-21
+
 ### Removed
 
 - The volumetric fog switch-off, since the game now turns the fog off completely by itself when you switch it off in the graphics settings
@@ -37,5 +39,6 @@
 - Cheaper wind shadow checks between sails
 - Dirt and outline cameras that render only when needed
 
+[1.1.1]: https://github.com/KeeviDev/SailwindPerformanceTweaks/releases/tag/v1.1.1
 [1.1.0]: https://github.com/KeeviDev/SailwindPerformanceTweaks/releases/tag/v1.1.0
 [1.0.0]: https://github.com/KeeviDev/SailwindPerformanceTweaks/releases/tag/v1.0.0
