@@ -1,5 +1,9 @@
 # Changelog
 
+### Removed
+
+- The volumetric fog switch-off, since the game now turns the fog off completely by itself when you switch it off in the graphics settings
+
 ### Fixed
 
 - "Freeze idle shop items" no longer makes shop goods vanish right after you buy them in some cases
