@@ -196,7 +196,7 @@ namespace PerformanceTweaks.Runtime
 
             bool skipsUnchanged = ModConfig.SkipUnchangedRopes.Value;
             bool isStowedLine = skipsUnchanged && IsStowed(state.MooringLine);
-            RopeShapeKey key = skipsUnchanged ? RopeShapeKey.Capture(rope, isStowedLine) : default(RopeShapeKey);
+            RopeShapeKey key = skipsUnchanged ? RopeShapeKey.Capture(rope, cloth, isStowedLine) : default(RopeShapeKey);
             if (skipsUnchanged && !state.NeedsRebuild && key.Matches(state.Key))
             {
                 KeepEndRotations(rope, state);

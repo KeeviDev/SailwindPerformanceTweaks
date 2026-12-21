@@ -3,6 +3,7 @@
 ### Fixed
 
 - "Freeze idle shop items" no longer makes shop goods vanish right after you buy them in some cases
+- Mooring line ropes no longer lag behind the boat or jerk since the Sailwind 1.0.3 update ("Skip unchanged ropes")
 
 ## [1.1.0] - 2026-11-03
 

@@ -3,8 +3,8 @@ using UnityEngine;
 namespace PerformanceTweaks.Runtime
 {
     /// <summary>
-    /// Holds everything a rope's shape depends on, relative to the object the rope hangs from, so that two matching
-    /// keys produce the same rope as seen on its boat.
+    /// Holds everything a rope's shape depends on, relative to the object its 3D rope lives under, so that two matching
+    /// keys produce the same 3D rope.
     /// </summary>
     internal struct RopeShapeKey
     {
@@ -16,6 +16,7 @@ namespace PerformanceTweaks.Runtime
         private const float BezierMidpointShare = 0.75f;
         private const float MaxHalfSagAngleDegrees = 90f;
 
+        private Transform ropeEndParent;
         private Vector3 ropeEnd;
         private Vector3 attachmentEnd;
         private Vector3 worldUp;
@@ -30,14 +31,16 @@ namespace PerformanceTweaks.Runtime
         /// <summary>
         /// Reads the rope's current shape inputs. Requires <see cref="RopeEffect.attachment"/> to be set.
         /// </summary>
+        /// <param name="cloth">The rope's 3D rope.</param>
         /// <param name="isStowedLine">Whether the rope is a mooring line lying in its place aboard.</param>
-        public static RopeShapeKey Capture(RopeEffect rope, bool isStowedLine)
+        public static RopeShapeKey Capture(RopeEffect rope, ClothRope cloth, bool isStowedLine)
         {
-            Transform frame = rope.transform.parent;
+            Transform frame = cloth.transform.parent;
             Vector3 ropeEndWorld = rope.transform.position;
             Vector3 attachmentWorld = rope.attachment.position;
             return new RopeShapeKey
             {
+                ropeEndParent = rope.transform.parent,
                 ropeEnd = frame != null ? frame.InverseTransformPoint(ropeEndWorld) : ropeEndWorld,
                 attachmentEnd = frame != null ? frame.InverseTransformPoint(attachmentWorld) : attachmentWorld,
                 worldUp = frame != null ? frame.InverseTransformDirection(Vector3.up) : Vector3.up,
@@ -52,13 +55,14 @@ namespace PerformanceTweaks.Runtime
         }
 
         /// <summary>
-        /// Tells whether the rope would look the same: its ends within a millimetre, its sag swung by the boat's tilt
-        /// within five millimetres, and the same lengths, width and sail area. The tilt of a mooring line that stayed
-        /// stowed is not compared.
+        /// Tells whether the rope would look the same: its end under the same parent, its ends within a millimetre, its
+        /// sag swung by the boat's tilt within five millimetres, and the same lengths, width and sail area. The tilt of a
+        /// mooring line that stayed stowed is not compared.
         /// </summary>
         public bool Matches(RopeShapeKey other)
         {
-            return IsNear(ropeEnd, other.ropeEnd)
+            return ReferenceEquals(ropeEndParent, other.ropeEndParent)
+                && IsNear(ropeEnd, other.ropeEnd)
                 && IsNear(attachmentEnd, other.attachmentEnd)
                 && isStowedLine == other.isStowedLine
                 && (isStowedLine || (ropeEndIsHigher == other.ropeEndIsHigher && IsTiltNear(other)))

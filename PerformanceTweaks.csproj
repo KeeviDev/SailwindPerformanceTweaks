@@ -78,6 +78,7 @@
     <Compile Include="Runtime\FrameUpdater.cs" />
     <Compile Include="Runtime\HiddenRopePauser.cs" />
     <Compile Include="Runtime\ItemPlacement.cs" />
+    <Compile Include="Runtime\MooringRopeHome.cs" />
     <Compile Include="Runtime\RedundantWriteGuard.cs" />
     <Compile Include="Runtime\RopeLod.cs" />
     <Compile Include="Runtime\RopeLodGuard.cs" />

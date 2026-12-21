@@ -53,6 +53,28 @@ namespace PerformanceTweaks.Patches
         }
     }
 
+    /// <summary>
+    /// Puts each new 3D rope of a mooring line under the line's place aboard while "Skip unchanged ropes" is on.
+    /// </summary>
+    [HarmonyPatch(typeof(ClothRope), nameof(ClothRope.InitializeRope))]
+    internal static class ClothRopeInitializePatch
+    {
+        private static void Postfix(ClothRope __instance, RopeEffect parentEffect)
+        {
+            if (RopeLodGuard.IsStopped || !ModConfig.SkipUnchangedRopes.Value)
+                return;
+
+            try
+            {
+                MooringRopeHome.MoveAboard(__instance, parentEffect);
+            }
+            catch (Exception ex)
+            {
+                RopeLodGuard.Stop(ex);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(RopeEffect), nameof(RopeEffect.OnDestroy))]
     internal static class RopeEffectDestroyPatch
     {
